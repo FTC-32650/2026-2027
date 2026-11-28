@@ -32,7 +32,7 @@ public class MecanumDrive extends LinearOpMode {
     private CRServo turretServo;
 
     // Turret speed, 0.0 to 1.0. Lower it if the turret turns too fast to aim.
-    private static final double TURRET_POWER = 0.5;
+    private static final double TURRET_POWER = 1.0;
 
     private AprilTagAlignerBlue aprilTagAligner;
 
