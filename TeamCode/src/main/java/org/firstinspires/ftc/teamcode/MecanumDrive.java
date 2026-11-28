@@ -2,9 +2,11 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import org.firstinspires.ftc.teamcode.AprilTagAlignerBlue;
+import com.qualcomm.robotcore.hardware.Servo;
 
 @TeleOp(name="Mecanum Drive Robot Centric", group="Iterative Opmode")
 public class MecanumDrive extends LinearOpMode {
@@ -26,6 +28,11 @@ public class MecanumDrive extends LinearOpMode {
     private DcMotor launcher = null;
 
     private DcMotor transfer = null;
+
+    private CRServo turretServo;
+
+    // Turret speed, 0.0 to 1.0. Lower it if the turret turns too fast to aim.
+    private static final double TURRET_POWER = 0.5;
 
     private AprilTagAlignerBlue aprilTagAligner;
 
@@ -73,6 +80,7 @@ public class MecanumDrive extends LinearOpMode {
     }
 
 
+
     @Override
     public void runOpMode() throws InterruptedException {
         // name strings must match up with the config on the Robot Controller App
@@ -83,6 +91,7 @@ public class MecanumDrive extends LinearOpMode {
         intake = hardwareMap.get(DcMotor.class, "intake");
         launcher = hardwareMap.get(DcMotor.class, "launcher");
         transfer = hardwareMap.get(DcMotor.class, "transfer");
+        turretServo = hardwareMap.get(CRServo.class, "turretServo");
 
         //aprilTagAligner = new AprilTagAlignerBlue(this);
         //aprilTagAligner.init();
@@ -111,18 +120,17 @@ public class MecanumDrive extends LinearOpMode {
             frontRight.setPower(frontRightPower);
             backRight.setPower(backRightPower);
 
-            // make methods
-
-            /*
-            if (gamepad1.square) {
-                intake.setPower(-1.0);
-            } else {
-                intake.setPower(0);
-            }
-            */
-
             toggleIntake();
             toggleTransfer();
+
+            // Turret: hold D-pad left/right to turn, release to stop
+            if (gamepad1.dpad_left) {
+                turretServo.setPower(-TURRET_POWER);
+            } else if (gamepad1.dpad_right) {
+                turretServo.setPower(TURRET_POWER);
+            } else {
+                turretServo.setPower(0);
+            }
 
 
             if (gamepad1.dpad_down) {
