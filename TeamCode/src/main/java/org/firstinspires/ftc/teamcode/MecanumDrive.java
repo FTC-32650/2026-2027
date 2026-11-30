@@ -29,7 +29,9 @@ public class MecanumDrive extends LinearOpMode {
 
     private DcMotor transfer = null;
 
-    public CRServo turretServo;
+    // Must be programmed to continuous-rotation mode. In standard (position) mode,
+    // setPower(0) means "go to center", so the turret snaps back on D-pad release.
+    private CRServo turretServo;
 
     // Turret speed, 0.0 to 1.0. Lower it if the turret turns too fast to aim.
     private static final double TURRET_POWER = 1.0;
