@@ -45,6 +45,10 @@ public class MecanumDrive extends LinearOpMode {
 
     private int transferCounter = 0;
 
+    private boolean launcherState = false;
+
+    private int launcherCounter = 0;
+
     public void toggleIntake()
     {
         if (gamepad1.square && intakeCounter > 30)
@@ -81,6 +85,23 @@ public class MecanumDrive extends LinearOpMode {
         }
     }
 
+    public void toggleLauncher()
+    {
+        if(gamepad1.circle && launcherCounter > 30)
+        {
+            launcherState = !launcherState;
+            launcherCounter = 0;
+        }
+        launcherCounter++;
+        if(launcherState)
+        {
+            launcher.setPower(1.0);
+        }
+        else
+        {
+            launcher.setPower(0);
+        }
+    }
 
 
     @Override
@@ -124,6 +145,7 @@ public class MecanumDrive extends LinearOpMode {
 
             toggleIntake();
             toggleTransfer();
+            toggleLauncher();
 
             // Turret: hold D-pad left/right to turn, release to stop
             if (gamepad1.dpad_left) {
