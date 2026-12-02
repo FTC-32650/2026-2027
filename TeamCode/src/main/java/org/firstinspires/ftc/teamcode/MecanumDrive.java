@@ -51,7 +51,7 @@ public class MecanumDrive extends LinearOpMode {
 
     public void toggleIntake()
     {
-        if (gamepad1.square && intakeCounter > 30)
+        if (gamepad1.square && intakeCounter > 100)
         {
             intakeState = !intakeState;
             intakeCounter = 0;
@@ -69,7 +69,7 @@ public class MecanumDrive extends LinearOpMode {
 
     public void toggleTransfer()
     {
-        if(gamepad1.cross && transferCounter > 30)
+        if(gamepad1.cross && transferCounter > 100)
         {
             transferState = !transferState;
             transferCounter = 0;
@@ -87,7 +87,7 @@ public class MecanumDrive extends LinearOpMode {
 
     public void toggleLauncher()
     {
-        if(gamepad1.circle && launcherCounter > 30)
+        if(gamepad1.circle && launcherCounter > 100)
         {
             launcherState = !launcherState;
             launcherCounter = 0;
