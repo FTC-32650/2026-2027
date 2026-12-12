@@ -29,6 +29,8 @@ public class MecanumDrive extends LinearOpMode {
 
     private DcMotor transfer = null;
 
+    // Must be programmed to continuous-rotation mode. In standard (position) mode,
+    // setPower(0) means "go to center", so the turret snaps back on D-pad release.
     private CRServo turretServo;
 
     // Turret speed, 0.0 to 1.0. Lower it if the turret turns too fast to aim.
@@ -43,9 +45,13 @@ public class MecanumDrive extends LinearOpMode {
 
     private int transferCounter = 0;
 
+    private boolean launcherState = false;
+
+    private int launcherCounter = 0;
+
     public void toggleIntake()
     {
-        if (gamepad1.square && intakeCounter > 30)
+        if (gamepad1.square && intakeCounter > 100)
         {
             intakeState = !intakeState;
             intakeCounter = 0;
@@ -63,7 +69,7 @@ public class MecanumDrive extends LinearOpMode {
 
     public void toggleTransfer()
     {
-        if(gamepad1.cross && transferCounter > 30)
+        if(gamepad1.cross && transferCounter > 100)
         {
             transferState = !transferState;
             transferCounter = 0;
@@ -79,6 +85,23 @@ public class MecanumDrive extends LinearOpMode {
         }
     }
 
+    public void toggleLauncher()
+    {
+        if(gamepad1.circle && launcherCounter > 100)
+        {
+            launcherState = !launcherState;
+            launcherCounter = 0;
+        }
+        launcherCounter++;
+        if(launcherState)
+        {
+            launcher.setPower(1.0);
+        }
+        else
+        {
+            launcher.setPower(0);
+        }
+    }
 
 
     @Override
@@ -122,6 +145,7 @@ public class MecanumDrive extends LinearOpMode {
 
             toggleIntake();
             toggleTransfer();
+            toggleLauncher();
 
             // Turret: hold D-pad left/right to turn, release to stop
             if (gamepad1.dpad_left) {

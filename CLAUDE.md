@@ -54,6 +54,8 @@ Must match the Robot Controller configuration exactly:
 | Front right / back right motor | `right_front` / `right_back` |
 | Intake motor | `intake` |
 | Launcher motor | `launcher` |
+| Transfer motor | `transfer` |
+| Turret servo (CRServo — must be programmed to continuous mode) | `turretServo` |
 | Limelight 3A | `limelight` |
 | goBILDA Pinpoint | `pinpoint` |
 | Flywheel magnet sensor (digital) | `mag_switch` |
@@ -65,6 +67,9 @@ Limelight pipelines: `1` = pollen / game piece, `2` = AprilTags.
 - Motor directions: the **right** motors are reversed everywhere (`MecanumDrive`,
   the vision OpModes and `pedro/Constants.java`). Confirmed on the robot —
   reversing the left side instead made `PollenTrackingTest` drive backwards.
+- Turret servo: `turretServo` is driven as a `CRServo`, so the physical servo must
+  be set to continuous-rotation mode (servo programmer). In standard/position mode
+  it reads `setPower(0)` as "go to center" and snaps back whenever the D-pad is released.
 
 ## Conventions
 
