@@ -131,11 +131,6 @@ public class MecanumDrive extends LinearOpMode {
             } else {
                 turretServo.setPower(0);
             }
-
-
-            if (gamepad1.dpad_down) {
-               // aprilTagAligner.align();
-            }
         }
     }
 }
