@@ -15,18 +15,16 @@ public class blue_park extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose startPose = poseFactory.of(85.2672, 132.3013, 90);
-    private final Pose parkBlueteamPose = poseFactory.of(131.8591, 46.4285, 180);
+    private final Pose start = poseFactory.of(85.2672, 132.3013, 270);
+    private final Pose parkBlueteam = poseFactory.of(131.8591, 46.4285, 180);
 
     @Override
     public void runOpMode() {
-        // Instantiate using Pedro Constants factory
         follower = Constants.create(hardwareMap);
-
-        follower.setPose(startPose);
+        follower.holdEnd.set(false);
+        follower.setPose(start);
         follower.update();
 
-        // Optional: Telemetry feedback during init state
         while (!isStarted() && !isStopRequested()) {
             follower.update();
             telemetry.addData("Status", "Initialized at X: %.2f Y: %.2f", follower.pose().x(), follower.pose().y());
@@ -37,7 +35,7 @@ public class blue_park extends LinearOpMode {
 
         if (isStopRequested()) return;
 
-        follower.follow(parkBlueteamPath());
+        follower.follow(parkBlueteam());
 
         while (opModeIsActive() && !isStopRequested()) {
             follower.update();
@@ -47,11 +45,16 @@ public class blue_park extends LinearOpMode {
             telemetry.addData("heading", follower.pose().heading());
             telemetry.addData("isBusy", follower.isBusy());
 
+            if (follower.currentPath() != null) {
+                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
+                telemetry.addData("Path number", follower.pathIndex());
+            }
+
             telemetry.update();
         }
     }
 
-    public Path parkBlueteamPath() {
-        return Paths.line(startPose, parkBlueteamPose);
+    public Path parkBlueteam() {
+        return Paths.line(start, parkBlueteam).linear(start, parkBlueteam);
     }
 }

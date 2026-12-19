@@ -20,7 +20,7 @@
 | 🎯 Auto-aim | 🔧 In progress | **D-pad down** calls the Limelight aligner; it reads the target but doesn't move anything yet |
 | 👁️ Limelight vision | 🧪 Testing | Pollen tracking (pipeline 1) and AprilTags (pipeline 2) |
 | 🗺️ Pedro Pathing | 🔧 Tuning | Pinpoint odometry + Foresight follower; in Gradle and compiling, tuned values saved |
-| 🎯 Turret | ⏳ Not started | |
+| 🎯 Turret | 🧪 Testing | Auto-alignment OpMode (`Turret Alignment`) using magnet sensor |
 | 🤖 Autonomous routines | ⏳ Not started | Only vision test OpModes so far |
 
 ---
@@ -33,6 +33,7 @@ These show up on the Driver Station.
 | Name | File | What it does |
 |---|---|---|
 | **Mecanum Drive Robot Centric** | `MecanumDrive.java` | Main driving code. See the controls below. |
+| **Turret Alignment** | `TurretAlignment.java` | Auto-aligns turret forward using AndyMark magnetic sensor on **CROSS (✕)** button press. |
 | **Flywheel Position Test** | `FlywheelPosition.java` | Shows on telemetry whether the magnet (hall-effect) sensor `mag_switch` sees the magnet. |
 
 **Controls (gamepad 1)**
@@ -88,6 +89,7 @@ TeamCode/src/main/java/org/firstinspires/ftc/teamcode/
 ├── MecanumDrive.java          ← main TeleOp
 ├── AprilTagAlignerBlue.java   ← auto-aim helper used by the TeleOp
 ├── FlywheelPosition.java      ← flywheel magnet sensor test
+├── TurretAlignment.java       ← turret auto-alignment with magnet sensor
 ├── PollenTrackingTest.java    ← vision: drive to game piece
 ├── AprilTagTrackerBlue.java   ← vision: drive to AprilTag
 ├── LimelightTest.java         ← vision: camera check

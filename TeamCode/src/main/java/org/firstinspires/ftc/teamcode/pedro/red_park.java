@@ -21,6 +21,7 @@ public class red_park extends LinearOpMode {
     @Override
     public void runOpMode() {
         follower = Constants.create(hardwareMap);
+        follower.holdEnd.set(false);
         follower.setPose(start);
         follower.update();
 
@@ -50,6 +51,6 @@ public class red_park extends LinearOpMode {
     }
 
     public Path parkredteamPath() {
-        return Paths.line(start, parkredteam);
+        return Paths.line(start, parkredteam).linear(start, parkredteam);
     }
 }
