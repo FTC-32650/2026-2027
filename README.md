@@ -146,7 +146,7 @@ If the first build fails with HTTP 429 from Maven Central, just run it again.
 
 ## 🤖 Working with Agents
 
-`CLAUDE.md` has the build steps, config names and coding rules for the repo. `.claude/agents/` adds four agent helpers: **ftc-reviewer** (reviews code changes), **repo-explorer** (finds where things are), **doc-writer** (docs) and **test-writer** (tests for logic that doesn't need hardware).
+`AGENTS.md` has the build steps, config names and coding rules for the repo. `agents/` adds four agent helpers: **ftc-reviewer** (reviews code changes), **repo-explorer** (finds where things are), **doc-writer** (docs) and **test-writer** (tests for logic that doesn't need hardware).
 
 ---
 
