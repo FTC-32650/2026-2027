@@ -56,9 +56,10 @@ Must match the Robot Controller configuration exactly:
 | Launcher motor | `launcher` |
 | Transfer motor | `transfer` |
 | Turret servo (CRServo — must be programmed to continuous mode) | `turretServo` |
+| Launcher ramp servo (Servo — standard/position mode) | `rampServo` |
 | Limelight 3A | `limelight` |
 | goBILDA Pinpoint | `pinpoint` |
-| Flywheel magnet sensor (digital) | `mag_switch` |
+| Turret / flywheel magnet sensor (digital, active-LOW) | `mag_switch` |
 
 Limelight pipelines: `1` = pollen / game piece, `2` = AprilTags.
 
