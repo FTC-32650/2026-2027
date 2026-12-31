@@ -19,7 +19,7 @@
 | 🚀 Launcher | ✅ Working | **Circle** toggles it on and off |
 | 📐 Launcher ramp | 🧪 Testing | REV Smart Robot Servo V2 (`rampServo`); **D-pad Up** = forward (small balls), **D-pad Down** = back (big balls) |
 | 🧭 Flywheel position | 🧪 Testing | Magnet sensor test OpMode (`Flywheel Position Test`) |
-| 🎯 Turret | 🧪 Testing | Auto-calibrates forward on TeleOp START via `mag_switch` (bounded sweep), manual D-pad control, magnet-sensor test (`Turret Alignment`), and Limelight AprilTag aiming (`Turret AprilTag Aim`) |
+| 🎯 Turret | 🧪 Testing | `CRServo` (`turretServo`); manual D-pad L/R rotation in TeleOp, magnet-sensor test (`Turret Alignment`), and Limelight AprilTag aiming (`Turret AprilTag Aim`) |
 | 🎯 Auto-aim | 🧪 Testing | Shared `TurretAimer` helper aims the turret CRServo at AprilTags (used in `Turret AprilTag Aim` and `Blue Park + Turret Aim`). Older `AprilTagAlignerBlue` is commented out in TeleOp. |
 | 👁️ Limelight vision | 🧪 Testing | Pollen tracking (pipeline 1) and AprilTags (pipeline 2) |
 | 🗺️ Pedro Pathing | 🔧 Tuning | Pinpoint odometry + Foresight follower; in Gradle and compiling, tuned values saved |
@@ -34,7 +34,7 @@ These show up on the Driver Station.
 ### TeleOp
 | Name | File | What it does |
 |---|---|---|
-| **Mecanum Drive Robot Centric** | `MecanumDrive.java` | Main driving code; auto-homes the turret forward on START using `mag_switch` (non-blocking, D-pad cancels). See the controls below. |
+| **Mecanum Drive Robot Centric** | `MecanumDrive.java` | Main driving code. See the controls below. |
 | **Turret Alignment** | `TurretAlignment.java` | Auto-aligns the turret forward using the AndyMark magnetic sensor on **Cross (✕)**; **Circle (◯)** cancels and **D-pad Left/Right** turns manually. |
 | **Turret AprilTag Aim** | `TurretAprilTagAim.java` | Aims the turret at a visible AprilTag using `TurretAimer`. **D-pad Left/Right** provides manual override. |
 | **Flywheel Position Test** | `FlywheelPosition.java` | Shows on telemetry whether the magnet (hall-effect) sensor `mag_switch` sees the magnet. |
@@ -50,7 +50,7 @@ These show up on the Driver Station.
 | **Square** | Toggle the intake on/off |
 | **Cross** | Toggle the transfer on/off |
 | **Circle** | Toggle the launcher on/off |
-| **D-pad Left / Right** | Hold to rotate the turret manually (also cancels startup homing), release to stop |
+| **D-pad Left / Right** | Hold to rotate the turret manually, release to stop |
 | **D-pad Up / Down** | Move launcher ramp forward (small balls) / back (big balls) |
 
 ### Autonomous
@@ -96,7 +96,7 @@ The names in the Robot Controller config **must match these exactly**.
 | Test servo (`Servo Test` only) | `servo` | — |
 | Limelight 3A | `limelight` | — |
 | goBILDA Pinpoint | `pinpoint` | — |
-| Magnet sensor (digital — turret forward homing & flywheel test) | `mag_switch` | — |
+| Magnet sensor (digital — `FlywheelPosition` & `TurretAlignment`) | `mag_switch` | — |
 
 **Limelight pipelines:** `1` = pollen / game piece · `2` = AprilTags
 
@@ -161,7 +161,7 @@ If the first build fails with HTTP 429 from Maven Central, just run it again.
 - **`TurretAimer` tracks any largest visible AprilTag** when `TARGET_TAG_ID = -1` (default in `TurretAprilTagAim` and `BlueParkAim`), including red-alliance tags.
 - **`AprilTagTrackerBlue` follows any AprilTag**, red-alliance ones included, not just blue.
 - **`AprilTagAlignerBlue` is currently commented out in `MecanumDrive.java`.** If re-enabled, `align()` is still a stub and it reads `BlocksOpModeCompanion.hardwareMap` instead of the TeleOp's `hardwareMap`, which would likely crash during init.
-- **`mag_switch` is shared in config** between `MecanumDrive.java`, `TurretAlignment.java`, and `FlywheelPosition.java`.
+- **`mag_switch` is shared in config** between `FlywheelPosition.java` and `TurretAlignment.java`.
 
 ---
 
